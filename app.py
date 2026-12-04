@@ -121,14 +121,16 @@ from pyspark.ml.feature import IDFModel
 def load_idf_model():
 
     model_zip = "research_idf_model.zip"
-    model_dir = "research_idf_model"
+    model_dir = "/tmp/research_idf_model"
 
     if not os.path.exists(model_dir):
 
-        with zipfile.ZipFile(model_zip, "r") as zip_ref:
-            zip_ref.extractall("/tmp")
+        os.makedirs(model_dir, exist_ok=True)
 
-    model = IDFModel.load("/tmp/research_idf_model")
+        with zipfile.ZipFile(model_zip, "r") as zip_ref:
+            zip_ref.extractall(model_dir)
+
+    model = IDFModel.load(model_dir)
 
     return model
 
