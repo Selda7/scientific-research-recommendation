@@ -344,4 +344,103 @@ def prepare_research_dataframe():
     return results
 
 
+# ==========================================
+# 10. Streamlit User Interface
+# ==========================================
+
+try:
+
+    # Initialize NLP components
+    idf_model = load_idf_model()
+
+    tokenizer, stopword_remover, hashing_tf = initialize_nlp()
+
+    # Prepare research dataset
+    research_df = prepare_research_dataframe()
+
+    st.divider()
+
+    st.header("Find Scientific Research")
+
+    st.write(
+        "Enter a research topic or scientific interest "
+        "to discover relevant publications."
+    )
+
+    user_query = st.text_input(
+        "What research topic are you interested in?",
+        placeholder="e.g. Deep Learning for Medical Image Analysis"
+    )
+
+    top_n = st.selectbox(
+        "Number of recommendations",
+        [5, 10, 15, 20],
+        index=1
+    )
+
+    if st.button("Find Research"):
+
+        if not user_query.strip():
+
+            st.warning("Please enter a research topic.")
+
+        else:
+
+            with st.spinner("Finding relevant research..."):
+
+                results = recommend_research(
+                    user_query=user_query,
+                    research_df=research_df,
+                    spark=spark,
+                    tokenizer=tokenizer,
+                    stopword_remover=stopword_remover,
+                    hashing_tf=hashing_tf,
+                    idf_model=idf_model,
+                    top_n=top_n
+                )
+
+                result_list = results.collect()
+
+            st.subheader("Recommended Research")
+
+            st.success(
+                f"Found {len(result_list)} recommendations."
+            )
+
+            for index, paper in enumerate(result_list, 1):
+
+                with st.container(border=True):
+
+                    st.markdown(
+                        f"**{index}. {paper['title']}**"
+                    )
+
+                    st.write(
+                        f"Publication Year: {paper['publication_year']}"
+                    )
+
+                    st.write(
+                        f"Publication Type: {paper['type']}"
+                    )
+
+                    st.write(
+                        f"Citations: {paper['citations']}"
+                    )
+
+                    st.write(
+                        f"Similarity Score: "
+                        f"{paper['similarity_score']:.4f}"
+                    )
+
+                    if paper["doi"]:
+
+                        st.markdown(
+                            f"[Open Research Paper]({paper['doi']})"
+                        )
+
+except Exception as e:
+
+    st.error(f"Application Error: {e}")
+
+
 
