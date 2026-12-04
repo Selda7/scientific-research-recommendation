@@ -109,3 +109,54 @@ except Exception as e:
 
     st.error(f"Initialization Error: {e}")
 
+
+# ==========================================
+# 6. Load Saved IDF Model
+# ==========================================
+
+import zipfile
+from pyspark.ml.feature import IDFModel
+
+@st.cache_resource
+def load_idf_model():
+
+    model_zip = "research_idf_model.zip"
+    model_dir = "research_idf_model"
+
+    if not os.path.exists(model_dir):
+
+        with zipfile.ZipFile(model_zip, "r") as zip_ref:
+            zip_ref.extractall("/tmp")
+
+    model = IDFModel.load("/tmp/research_idf_model")
+
+    return model
+
+# ==========================================
+# 7. Initialize NLP Components
+# ==========================================
+
+@st.cache_resource
+def initialize_nlp():
+
+    tokenizer = RegexTokenizer(
+        inputCol="clean_text",
+        outputCol="words",
+        pattern=r"\s+",
+        minTokenLength=2
+    )
+
+    stopword_remover = StopWordsRemover(
+        inputCol="words",
+        outputCol="filtered_words"
+    )
+
+    hashing_tf = HashingTF(
+        inputCol="filtered_words",
+        outputCol="raw_features",
+        numFeatures=4096
+    )
+
+    return tokenizer, stopword_remover, hashing_tf
+
+
