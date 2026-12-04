@@ -35,7 +35,7 @@ st.write("Discover scientific research based on your interests.")
 @st.cache_resource
 def initialize_spark():
 
-    os.environ["JAVA_HOME"] = "/usr/lib/jvm/java-21-openjdk-amd64"
+    os.environ["JAVA_HOME"] = "/usr/lib/jvm/java-17-openjdk-amd64"
 
     spark = (
         SparkSession.builder
