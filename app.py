@@ -159,4 +159,103 @@ def initialize_nlp():
 
     return tokenizer, stopword_remover, hashing_tf
 
+# ==========================================
+# 8. Build Recommendation Engine
+# ==========================================
+
+from pyspark.sql import Row
+
+def cosine_similarity(v1, v2):
+
+    dot_product = float(v1.dot(v2))
+    norm_v1 = float(v1.norm(2))
+    norm_v2 = float(v2.norm(2))
+
+    if norm_v1 == 0 or norm_v2 == 0:
+        return 0.0
+
+    return dot_product / (norm_v1 * norm_v2)
+
+
+def recommend_research(
+    user_query,
+    research_df,
+    spark,
+    tokenizer,
+    stopword_remover,
+    hashing_tf,
+    idf_model,
+    top_n=10
+):
+
+    if not user_query or not user_query.strip():
+        raise ValueError("Please enter a research topic.")
+
+    # Prepare user query
+    query_df = spark.createDataFrame([
+        Row(clean_text=user_query.lower())
+    ])
+
+    query_df = query_df.withColumn(
+        "clean_text",
+        regexp_replace(
+            col("clean_text"),
+            r"[^a-zA-Z\s]",
+            " "
+        )
+    )
+
+    query_df = query_df.withColumn(
+        "clean_text",
+        trim(regexp_replace(col("clean_text"), r"\s+", " "))
+    )
+
+    # Apply the same NLP pipeline
+    query_df = tokenizer.transform(query_df)
+    query_df = stopword_remover.transform(query_df)
+    query_tf = hashing_tf.transform(query_df)
+    query_tfidf = idf_model.transform(query_tf)
+
+    query_vector = query_tfidf.select(
+        "tfidf_features"
+    ).first()["tfidf_features"]
+
+    if query_vector.norm(2) == 0:
+        raise ValueError(
+            "The entered topic contains no usable terms."
+        )
+
+    # Calculate similarity
+    def calculate_similarity(article_vector):
+        return float(
+            cosine_similarity(query_vector, article_vector)
+        )
+
+    similarity_udf = udf(
+        calculate_similarity,
+        DoubleType()
+    )
+
+    results = (
+        research_df
+        .withColumn(
+            "similarity_score",
+            similarity_udf(col("tfidf_features"))
+        )
+        .orderBy(col("similarity_score").desc())
+        .select(
+            "article_id",
+            "title",
+            "publication_year",
+            "type",
+            "citations",
+            "doi",
+            "similarity_score"
+        )
+        .limit(top_n)
+    )
+
+    return results
+
+
 
