@@ -257,6 +257,90 @@ def recommend_research(
         .limit(top_n)
     )
 
+
+# ==========================================
+# 9. Prepare Research Data for Recommendations
+# ==========================================
+
+from pyspark.sql.types import (
+    StructType,
+    StructField,
+    StringType,
+    IntegerType,
+    LongType,
+    ArrayType
+)
+
+@st.cache_resource
+def prepare_research_dataframe():
+
+    schema = StructType([
+        StructField("article_id", StringType(), True),
+        StructField("title", StringType(), True),
+        StructField("doi", StringType(), True),
+        StructField("publication_year", IntegerType(), True),
+        StructField("type", StringType(), True),
+        StructField("abstract", StringType(), True),
+        StructField("authors", ArrayType(StringType()), True),
+        StructField("journal", StringType(), True),
+        StructField("citations", LongType(), True),
+        StructField("topics", ArrayType(StringType()), True)
+    ])
+
+    research_df = spark.createDataFrame(
+        records,
+        schema=schema
+    )
+
+    # Combine title and abstract
+    research_df = research_df.withColumn(
+        "combined_text",
+        concat_ws(
+            " ",
+            col("title"),
+            col("abstract")
+        )
+    )
+
+    # Clean text
+    research_df = research_df.withColumn(
+        "clean_text",
+        lower(col("combined_text"))
+    )
+
+    research_df = research_df.withColumn(
+        "clean_text",
+        regexp_replace(
+            col("clean_text"),
+            r"[^a-zA-Z\s]",
+            " "
+        )
+    )
+
+    research_df = research_df.withColumn(
+        "clean_text",
+        trim(
+            regexp_replace(
+                col("clean_text"),
+                r"\s+",
+                " "
+            )
+        )
+    )
+
+    # Tokenization and stop words removal
+    research_df = tokenizer.transform(research_df)
+
+    research_df = stopword_remover.transform(research_df)
+
+    # TF-IDF transformation
+    research_tf = hashing_tf.transform(research_df)
+
+    research_df = idf_model.transform(research_tf)
+
+    return research_df
+
+
     return results
 
 
