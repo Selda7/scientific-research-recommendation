@@ -256,6 +256,7 @@ def recommend_research(
         )
         .limit(top_n)
     )
+    return results
 
 
 # ==========================================
