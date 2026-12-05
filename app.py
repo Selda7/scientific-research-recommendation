@@ -582,11 +582,23 @@ try:
                         st.caption("CITATIONS")
                         st.write(citations)
 
-                    st.progress(
-                        max(0.0, min(float(score), 1.0))
-                    )
-
-                    st.caption(f"Similarity Score: {score:.4f}")
+                    st.markdown(
+    f"""
+    <div style="
+        display: inline-block;
+        background-color: #E8EEF5;
+        color: #40566F;
+        padding: 5px 11px;
+        border-radius: 6px;
+        font-size: 13px;
+        font-weight: 600;
+        margin-top: 8px;
+    ">
+        Similarity: {score:.4f}
+    </div>
+    """,
+    unsafe_allow_html=True
+)
 
                     if paper["doi"]:
                         doi = paper["doi"]
