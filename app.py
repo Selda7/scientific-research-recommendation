@@ -539,42 +539,52 @@ try:
 
                 result_list = results.collect()
 
-            st.subheader("Recommended Research")
+            
+st.markdown(
+    '<div class="section-title">Recommended Research</div>',
+    unsafe_allow_html=True
+)
 
-            st.success(
-                f"Found {len(result_list)} recommendations."
-            )
+st.caption(f"{len(result_list)} relevant publications found")
 
-            for index, paper in enumerate(result_list, 1):
+for index, paper in enumerate(result_list, 1):
 
-                with st.container(border=True):
+    title = paper["title"] or "Untitled Research"
+    year = paper["publication_year"] or "N/A"
+    pub_type = paper["type"] or "N/A"
+    citations = paper["citations"]
+    citations = citations if citations is not None else "N/A"
+    score = paper["similarity_score"]
 
-                    st.markdown(
-                        f"**{index}. {paper['title']}**"
-                    )
+    st.markdown(f"""
+    <div class="paper-card">
+        <div class="paper-title">
+            {index:02d}. {title}
+        </div>
 
-                    st.write(
-                        f"Publication Year: {paper['publication_year']}"
-                    )
+        <div class="paper-meta">
+            📅 {year}
+            &nbsp;&nbsp; | &nbsp;&nbsp;
+            📄 {pub_type}
+            &nbsp;&nbsp; | &nbsp;&nbsp;
+            📚 {citations} Citations
+        </div>
 
-                    st.write(
-                        f"Publication Type: {paper['type']}"
-                    )
+        <span class="similarity">
+            Similarity Score: {score:.4f}
+        </span>
+    </div>
+    """, unsafe_allow_html=True)
 
-                    st.write(
-                        f"Citations: {paper['citations']}"
-                    )
+    if paper["doi"]:
+        doi = paper["doi"]
+        if doi.startswith("http://") or doi.startswith("https://"):
+            paper_url = doi
+        else:
+            paper_url = f"https://doi.org/{doi}"
 
-                    st.write(
-                        f"Similarity Score: "
-                        f"{paper['similarity_score']:.4f}"
-                    )
+        st.markdown(f"[↗ Open Research Paper]({paper_url})")
 
-                    if paper["doi"]:
-
-                        st.markdown(
-                            f"[Open Research Paper]({paper['doi']})"
-                        )
 
 except Exception as e:
 
