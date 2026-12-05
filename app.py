@@ -26,31 +26,33 @@ st.set_page_config(
     layout="wide"
 )
 
+
 st.markdown("""
 <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-
-    .stApp {
-        background-color: #F5F7FB;
-        font-family: 'Inter', sans-serif;
-    }
-
-    [data-testid="stHeader"] {
-        background: transparent;
-    }
-
-    .block-container {
-        max-width: 1150px;
-        padding-top: 2rem;
-        padding-bottom: 3rem;
-    }
-
     .hero {
         background: linear-gradient(120deg, #14263D, #244C78);
-        padding: 38px 35px;
+        padding: 38px;
         border-radius: 18px;
         color: white;
-        margin-bottom: 25px;
+        margin-bottom: 28px;
+        display: flex;
+        align-items: center;
+        gap: 25px;
+    }
+
+    .brand-mark {
+        min-width: 82px;
+        height: 82px;
+        border: 2px solid #91B9E8;
+        border-radius: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 25px;
+        font-weight: 800;
+        letter-spacing: 1px;
+        background: rgba(255,255,255,0.10);
     }
 
     .hero-label {
@@ -64,98 +66,29 @@ st.markdown("""
         color: white;
         font-size: 34px;
         font-weight: 800;
-        margin: 15px 0 10px 0;
+        margin: 10px 0;
     }
 
     .hero p {
         color: #D9E5F2;
         font-size: 15px;
-        margin-bottom: 0;
-    }
-
-    .section-title {
-        color: #18324F;
-        font-size: 23px;
-        font-weight: 750;
-        margin: 25px 0 15px 0;
-    }
-
-    .paper-card {
-        background: white;
-        border: 1px solid #E5EAF1;
-        border-radius: 13px;
-        padding: 21px;
-        margin: 12px 0;
-        box-shadow: 0 3px 12px rgba(20, 38, 61, 0.04);
-    }
-
-    .paper-title {
-        color: #18324F;
-        font-size: 17px;
-        font-weight: 700;
-        line-height: 1.5;
-        margin-bottom: 13px;
-    }
-
-    .paper-meta {
-        color: #64748B;
-        font-size: 13px;
-        margin-bottom: 13px;
-    }
-
-    .similarity {
-        color: #167D65;
-        background: #E8F6F1;
-        padding: 6px 11px;
-        border-radius: 7px;
-        font-size: 13px;
-        font-weight: 700;
-        display: inline-block;
-    }
-
-    .stButton > button {
-        background: #2563EB;
-        color: white;
-        border: none;
-        border-radius: 9px;
-        font-weight: 650;
-        padding: 10px 22px;
-        transition: 0.2s;
-    }
-
-    .stButton > button:hover {
-        background: #194DBB;
-        color: white;
-        border: none;
-    }
-
-    [data-testid="stMetric"] {
-        background: white;
-        border: 1px solid #E5EAF1;
-        padding: 18px;
-        border-radius: 12px;
-    }
-
-    div[data-baseweb="input"] > div,
-    div[data-baseweb="select"] > div {
-        border-radius: 9px;
-        border-color: #DCE3ED;
-    }
-
-    #MainMenu, footer {
-        visibility: hidden;
+        margin: 0;
     }
 </style>
 
 <div class="hero">
-    <div class="hero-label">INTELLIGENT RESEARCH PLATFORM</div>
-    <h1>Discover Research That Matters.</h1>
-    <p>
-        Explore scientific publications and discover relevant
-        research based on your academic interests.
-    </p>
+    <div class="brand-mark">RD</div>
+    <div>
+        <div class="hero-label">INTELLIGENT RESEARCH PLATFORM</div>
+        <h1>Discover Research That Matters.</h1>
+        <p>
+            Explore scientific publications and discover
+            relevant research based on your academic interests.
+        </p>
+    </div>
 </div>
 """, unsafe_allow_html=True)
+
 
 
 # ==========================================
