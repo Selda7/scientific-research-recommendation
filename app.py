@@ -237,9 +237,6 @@ try:
     collection = connect_mongodb()
     records = load_research_data()
 
-    st.success("Spark initialized successfully!")
-    st.success("MongoDB connected successfully!")
-
     st.metric("Total Research Records", len(records))
 
 except Exception as e:
