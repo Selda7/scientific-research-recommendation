@@ -428,10 +428,70 @@ try:
 
     st.divider()
 
-    st.markdown(
-        '<div class="section-title">Find Scientific Research</div>',
-        unsafe_allow_html=True
-    )
+    
+    st.markdown("""
+    <style>
+        .section-title {
+            color: #14263D;
+            font-size: 25px;
+            font-weight: 800;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .search-icon {
+            width: 25px;
+            height: 25px;
+            border: 4px solid #244C78;
+            border-radius: 50%;
+            display: inline-block;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .search-icon::after {
+            content: "";
+            position: absolute;
+            width: 12px;
+            height: 4px;
+            background: #244C78;
+            right: -9px;
+            bottom: -5px;
+            transform: rotate(45deg);
+            border-radius: 3px;
+        }
+
+        div[data-testid="stTextInput"] input {
+            border: 1px solid #B8C9DA;
+            border-radius: 10px;
+            padding: 14px;
+            min-height: 48px;
+        }
+
+        div[data-testid="stButton"] button {
+            background: #244C78;
+            color: white;
+            border-radius: 10px;
+            min-height: 46px;
+            border: none;
+            font-weight: 700;
+            width: 100%;
+        }
+
+        div[data-testid="stButton"] button:hover {
+            background: #14263D;
+            color: white;
+            border: none;
+        }
+    </style>
+
+    <div class="section-title">
+        <span class="search-icon"></span>
+        Find Scientific Research
+    </div>
+    """, unsafe_allow_html=True)
 
     st.write(
         "Enter a research topic or scientific interest "
@@ -439,17 +499,26 @@ try:
     )
 
     user_query = st.text_input(
-        "What research topic are you interested in?",
+        "Research Topic",
         placeholder="e.g. Deep Learning for Medical Image Analysis"
     )
 
-    top_n = st.selectbox(
-        "Number of recommendations",
-        [5, 10, 15, 20],
-        index=1
-    )
+    col1, col2 = st.columns([2, 1])
 
-    if st.button("Find Research"):
+    with col1:
+        top_n = st.selectbox(
+            "Number of recommendations",
+            [5, 10, 15, 20],
+            index=1
+        )
+
+    with col2:
+        st.write("")
+        st.write("")
+        search_clicked = st.button("Find Research")
+
+
+    if search_clicked:
 
         if not user_query.strip():
 
