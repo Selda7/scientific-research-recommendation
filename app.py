@@ -169,7 +169,34 @@ try:
     collection = connect_mongodb()
     records = load_research_data()
 
-    st.metric("Total Research Records", len(records))
+    st.markdown(f"""
+<div style="
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+    background: #F3F5F4;
+    border: 1px solid #E1E7E3;
+    border-radius: 12px;
+    padding: 12px 22px;
+    margin: 12px 0 20px 0;
+">
+    <div style="
+        font-size: 30px;
+        font-weight: 800;
+        color: #344A40;
+    ">
+        {len(records):,}
+    </div>
+    <div style="
+        color: #68766E;
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.5;
+    ">
+        SCIENTIFIC<br>PUBLICATIONS
+    </div>
+</div>
+""", unsafe_allow_html=True)
 
 except Exception as e:
 
