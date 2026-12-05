@@ -561,40 +561,45 @@ try:
                     citations if citations is not None else "N/A"
                 )
 
+
                 score = paper["similarity_score"]
 
-                st.markdown(f"""
-                <div class="paper-card">
-                    <div class="paper-title">
-                        {index:02d}. {title}
-                    </div>
+                with st.container(border=True):
 
-                    <div class="paper-meta">
-                        📅 {year}
-                        &nbsp;&nbsp; | &nbsp;&nbsp;
-                        📄 {pub_type}
-                        &nbsp;&nbsp; | &nbsp;&nbsp;
-                        📚 {citations} Citations
-                    </div>
+                    st.markdown(f"**{index:02d}. {title}**")
 
-                    <span class="similarity">
-                        Similarity Score: {score:.4f}
-                    </span>
-                </div>
-                """, unsafe_allow_html=True)
+                    col1, col2, col3 = st.columns(3)
 
-                if paper["doi"]:
+                    with col1:
+                        st.caption("PUBLICATION YEAR")
+                        st.write(year)
 
-                    doi = paper["doi"]
+                    with col2:
+                        st.caption("PUBLICATION TYPE")
+                        st.write(pub_type)
 
-                    if doi.startswith("http://") or doi.startswith("https://"):
-                        paper_url = doi
-                    else:
-                        paper_url = f"https://doi.org/{doi}"
+                    with col3:
+                        st.caption("CITATIONS")
+                        st.write(citations)
 
-                    st.markdown(
-                        f"[↗ Open Research Paper]({paper_url})"
+                    st.progress(
+                        max(0.0, min(float(score), 1.0))
                     )
+
+                    st.caption(f"Similarity Score: {score:.4f}")
+
+                    if paper["doi"]:
+                        doi = paper["doi"]
+
+                        if doi.startswith(("http://", "https://")):
+                            paper_url = doi
+                        else:
+                            paper_url = f"https://doi.org/{doi}"
+
+                        st.markdown(
+                            f"[Open Research Paper]({paper_url})"
+                        )
+
 
 except Exception as e:
 
