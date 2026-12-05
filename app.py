@@ -486,6 +486,7 @@ def prepare_research_dataframe():
 # 10. Streamlit User Interface
 # ==========================================
 
+
 try:
 
     # Initialize NLP components
@@ -498,7 +499,10 @@ try:
 
     st.divider()
 
-    st.header("Find Scientific Research")
+    st.markdown(
+        '<div class="section-title">Find Scientific Research</div>',
+        unsafe_allow_html=True
+    )
 
     st.write(
         "Enter a research topic or scientific interest "
@@ -539,52 +543,60 @@ try:
 
                 result_list = results.collect()
 
-            
-st.markdown(
-    '<div class="section-title">Recommended Research</div>',
-    unsafe_allow_html=True
-)
+            st.markdown(
+                '<div class="section-title">Recommended Research</div>',
+                unsafe_allow_html=True
+            )
 
-st.caption(f"{len(result_list)} relevant publications found")
+            st.caption(
+                f"{len(result_list)} relevant publications found"
+            )
 
-for index, paper in enumerate(result_list, 1):
+            for index, paper in enumerate(result_list, 1):
 
-    title = paper["title"] or "Untitled Research"
-    year = paper["publication_year"] or "N/A"
-    pub_type = paper["type"] or "N/A"
-    citations = paper["citations"]
-    citations = citations if citations is not None else "N/A"
-    score = paper["similarity_score"]
+                title = paper["title"] or "Untitled Research"
+                year = paper["publication_year"] or "N/A"
+                pub_type = paper["type"] or "N/A"
 
-    st.markdown(f"""
-    <div class="paper-card">
-        <div class="paper-title">
-            {index:02d}. {title}
-        </div>
+                citations = paper["citations"]
+                citations = (
+                    citations if citations is not None else "N/A"
+                )
 
-        <div class="paper-meta">
-            📅 {year}
-            &nbsp;&nbsp; | &nbsp;&nbsp;
-            📄 {pub_type}
-            &nbsp;&nbsp; | &nbsp;&nbsp;
-            📚 {citations} Citations
-        </div>
+                score = paper["similarity_score"]
 
-        <span class="similarity">
-            Similarity Score: {score:.4f}
-        </span>
-    </div>
-    """, unsafe_allow_html=True)
+                st.markdown(f"""
+                <div class="paper-card">
+                    <div class="paper-title">
+                        {index:02d}. {title}
+                    </div>
 
-    if paper["doi"]:
-        doi = paper["doi"]
-        if doi.startswith("http://") or doi.startswith("https://"):
-            paper_url = doi
-        else:
-            paper_url = f"https://doi.org/{doi}"
+                    <div class="paper-meta">
+                        📅 {year}
+                        &nbsp;&nbsp; | &nbsp;&nbsp;
+                        📄 {pub_type}
+                        &nbsp;&nbsp; | &nbsp;&nbsp;
+                        📚 {citations} Citations
+                    </div>
 
-        st.markdown(f"[↗ Open Research Paper]({paper_url})")
+                    <span class="similarity">
+                        Similarity Score: {score:.4f}
+                    </span>
+                </div>
+                """, unsafe_allow_html=True)
 
+                if paper["doi"]:
+
+                    doi = paper["doi"]
+
+                    if doi.startswith("http://") or doi.startswith("https://"):
+                        paper_url = doi
+                    else:
+                        paper_url = f"https://doi.org/{doi}"
+
+                    st.markdown(
+                        f"[↗ Open Research Paper]({paper_url})"
+                    )
 
 except Exception as e:
 
