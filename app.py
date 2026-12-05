@@ -21,11 +21,10 @@ from pyspark.ml.feature import RegexTokenizer, StopWordsRemover, HashingTF
 # ==========================================
 
 st.set_page_config(
-    page_title="Scientific Research Discovery",
-    page_icon="📚",
+    page_title="Research Discovery",
+    page_icon=None,
     layout="wide"
 )
-
 
 st.markdown("""
 <style>
