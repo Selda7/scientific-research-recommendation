@@ -1,4 +1,5 @@
-
+import sys
+import numpy as np
 import os
 import streamlit as st
 import certifi
@@ -25,7 +26,7 @@ st.set_page_config(
     layout="wide"
 )
 
-st.title("📚 Intelligent Scientific Research Discovery")
+st.title("Intelligent Scientific Research Discovery")
 st.write("Discover scientific research based on your interests.")
 
 # ==========================================
@@ -37,11 +38,17 @@ def initialize_spark():
 
     os.environ["JAVA_HOME"] = "/usr/lib/jvm/default-java"
 
+    # Use the same Python interpreter for Spark workers
+    os.environ["PYSPARK_PYTHON"] = sys.executable
+    os.environ["PYSPARK_DRIVER_PYTHON"] = sys.executable
+
     spark = (
         SparkSession.builder
         .appName("ScientificResearchRecommendation")
         .master("local[2]")
         .config("spark.driver.memory", "2g")
+        .config("spark.pyspark.python", sys.executable)
+        .config("spark.pyspark.driver.python", sys.executable)
         .getOrCreate()
     )
 
