@@ -506,11 +506,12 @@ try:
     col1, col2 = st.columns([2, 1])
 
     with col1:
-        top_n = st.selectbox(
-            "Number of recommendations",
-            [5, 10, 15, 20],
-            index=1
-        )
+        top_n = st.radio(
+    "Number of recommendations",
+    [5, 10, 15, 20],
+    index=1,
+    horizontal=True
+)
 
     with col2:
         st.write("")
